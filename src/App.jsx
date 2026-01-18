@@ -1,41 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import './App.css';
+import { useState } from 'react';
 
-
-function Square({ value }) {
-  function handleClick() {
-    console.log('Square clicked!');
+function Ren({value,onSquareClick}) {
+return(
+  <button className="square" onClick={onSquareClick}>
+    {value}
+  </button>
+)
+}
+function useBorad() {
+  const [squares, setSquares] = useState(Array(9).fill(null));
+  
+  function handleClick(i) {
+    return function() {
+      const nextSquares = squares.slice();
+      nextSquares[i] = 'X';
+      setSquares(nextSquares);
+    }
   }
-  return (
-    <button className="square" onClick={handleClick}>
-      {value}
-    </button>
-  );
+  return {
+    squares,
+    handleClick
+  }
 }
 
+
 export default function Board() {
+  const {squares, handleClick} = useBorad();
   return (
     <>
-      <div className="board-row pd-3">
-        <Square value="1" />
-        <Square value="2" />
-        <Square value="3" />
-      </div>
- <div className="board-row pd-3">
-        <Square value="4" />
-        <Square value="5" />
-        <Square value="6" />
-      </div>
-       <div className="board-row pd-3">
-       <Square value="7" />
-       <Square value="8" />
-       <Square value="9" />
-      </div>
-      </>
-    );
-      
-    
-  }
-
+    <div className="board-row">
+      <Ren value={squares[0]} onSquareClick={handleClick(0)} />
+      <Ren value={squares[1]} onSquareClick={handleClick(1)} />
+      <Ren value={squares[2]} onSquareClick={handleClick(2)} />
+    </div>
+    <div className="board-row">
+      <Ren value={squares[3]} onSquareClick={handleClick(3)} />
+      <Ren value={squares[4]} onSquareClick={handleClick(4)} />
+      <Ren value={squares[5]} onSquareClick={handleClick(5)} />
+    </div>
+    <div className="board-row">
+      <Ren value={squares[6]} onSquareClick={handleClick(6)} />
+      <Ren value={squares[7]} onSquareClick={handleClick(7)} />
+      <Ren value={squares[8]} onSquareClick={handleClick(8)} />
+    </div>
+    </>
+  );
+}
